@@ -7,6 +7,7 @@ public class MenuCam : MonoBehaviour
     public float radius1 = 20f, radius2 = 2f;
     public float speed1 = 10f, speed2 = 40f;
     public Vector3 pivot1, pivot2;
+    public GameObject levelSelect, characterSelect;
 
     private float radius, speed;
     private Vector3 pivot;
@@ -75,6 +76,7 @@ public class MenuCam : MonoBehaviour
         radius = radius2;
         speed = speed2;
         pivot = pivot2;
+        characterSelect.SetActive(true);
     }
 
     IEnumerator Move2()
@@ -84,5 +86,6 @@ public class MenuCam : MonoBehaviour
         radius = radius1;
         speed = speed1;
         pivot = pivot1;
+        levelSelect.SetActive(true);
     }
 }
