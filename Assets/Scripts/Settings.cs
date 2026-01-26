@@ -6,19 +6,33 @@ using UnityEngine;
 public class Settings : MonoBehaviour
 {
     public TMP_Dropdown resolutionButton;
-    private Resolution[] resolutions;
+    private Resolution[] allResolutions;
+    private List<Resolution> resolutions = new List<Resolution>();
 
     void Start()
     {
-        resolutions = Screen.resolutions;
+        string s1 = "", s2 = "";
+        allResolutions = Screen.resolutions;
         List<string> res = new List<string>();
-        for (int i = 0; i < resolutions.Length; ++i)
+        for (int i = 0; i < allResolutions.Length; ++i)
         {
-            string s = resolutions[i].width + "x" + resolutions[i].height + " " + resolutions[i].refreshRateRatio.value.ToString("0.##") + " Hz";
-            res.Add(s);
+            s2 = allResolutions[i].width + "x" + allResolutions[i].height;
+            if (s2 != s1)
+            {
+                res.Add(s2);
+                resolutions.Add(allResolutions[i]);
+            }
+            s1 = s2;
         }
-
         resolutionButton.AddOptions(res);
+        for (int i = 0; i < res.Count; ++i)
+        {
+            if (resolutions[i].width == Screen.currentResolution.width && resolutions[i].height == Screen.currentResolution.height)
+            {
+                resolutionButton.value = i;
+                resolutionButton.RefreshShownValue();
+            }
+        }
     }
 
     public void SetResolution()

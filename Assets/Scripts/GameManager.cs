@@ -12,7 +12,14 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        
+        if (!PlayerPrefs.HasKey("Accelerate"))
+        {
+            PlayerPrefs.SetInt("Accelerate", (int)KeyCode.UpArrow);
+            PlayerPrefs.SetInt("Brake", (int)KeyCode.DownArrow);
+            PlayerPrefs.SetInt("TurnLeft", (int)KeyCode.LeftArrow);
+            PlayerPrefs.SetInt("TurnRight", (int)KeyCode.RightArrow);
+            PlayerPrefs.SetInt("UsePowerup", (int)KeyCode.Space);
+        }
     }
 
     
