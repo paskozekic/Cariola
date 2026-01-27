@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class EnemyManager : MonoBehaviour
 {
-    public int lap = 1, checkpoint = 0;
+    public int lap = 1, checkpoint = 0, powerup = 0;
     private LevelManager levelManager;
 
     void Start()
@@ -23,5 +23,15 @@ public class EnemyManager : MonoBehaviour
         {
             ++checkpoint;
         }
+    }
+
+    public void Stun()
+    {
+
+    }
+
+    public void PickupPowerup(int p)
+    {
+        powerup = p;
     }
 }

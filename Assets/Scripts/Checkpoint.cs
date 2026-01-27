@@ -19,13 +19,13 @@ public class Checkpoint : MonoBehaviour
         if (player != null)
         {
             player.CheckpointPass(number, nextCheckpoint);
-            Debug.Log("Player");
+            //Debug.Log("Player");
         }
         EnemyManager enemy = obj.gameObject.GetComponent<EnemyManager>();
         if (enemy != null)
         {
             enemy.CheckpointPass(number);
-            Debug.Log("Enemy");
+            //Debug.Log("Enemy");
         }
     }
 }

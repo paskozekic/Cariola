@@ -7,15 +7,21 @@ public class PlayerManager : MonoBehaviour
 {
     public TextMeshProUGUI positionNumber, positionText, enemyCountText, lapText;
     private int lap = 1, checkpoint = 0, position = 1;
-    public Transform nextCheckpoint;
+    public int powerup = 0;
+    public Transform nextCheckpoint, firePointFront, firePointBack;
+    public GameObject hayBale, trashLid;
     private LevelManager levelManager;
     private GameManager gameManager;
     private EnemyManager enemy;
+    private UIPowerup powerupUI;
+    private KeyCode use;
 
     void Start()
     {
         levelManager = FindObjectOfType<LevelManager>();
         enemyCountText.text = (levelManager.maxEnemies + 1).ToString();
+        use = (KeyCode)PlayerPrefs.GetInt("UsePowerup");
+        powerupUI = FindObjectOfType<UIPowerup>();
     }
 
     void Update()
@@ -63,6 +69,14 @@ public class PlayerManager : MonoBehaviour
             positionText.color = new Color32(0, 133, 255, 255);
         }
         lapText.text = "Lap:\n" + lap.ToString() + "/" + levelManager.maxLaps.ToString();
+
+        if (Input.GetKeyDown(use) && powerup != 0)
+        {
+            int p = powerup;
+            powerup = 0;
+            powerupUI.UpdatePowerup(powerup);
+            UsePowerup(p);
+        }
     }
 
     public void CheckpointPass(int number, Transform next)
@@ -81,6 +95,37 @@ public class PlayerManager : MonoBehaviour
         {
             ++checkpoint;
             nextCheckpoint = next;
+        }
+    }
+
+    public void Stun()
+    {
+
+    }
+
+    public void PickupPowerup(int p)
+    {
+        powerup = p;
+        powerupUI.UpdatePowerup(p);
+    }
+
+    public void UsePowerup(int p)
+    {
+        if (p == 1)
+        {
+            //TURBO MLIJEKO
+        }
+        else if (p == 2)
+        {
+            Instantiate(hayBale, firePointFront);
+        }
+        else if (p == 3)
+        {
+            Instantiate(hayBale, firePointBack);
+        }
+        else
+        {
+            trashLid.SetActive(true);
         }
     }
 }
