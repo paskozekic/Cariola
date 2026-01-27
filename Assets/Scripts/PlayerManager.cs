@@ -5,11 +5,12 @@ using UnityEngine;
 
 public class PlayerManager : MonoBehaviour
 {
-    public TextMeshProUGUI positionNumber, positionText, enemyCountText;
+    public TextMeshProUGUI positionNumber, positionText, enemyCountText, lapText;
     private int lap = 1, checkpoint = 0, position = 1;
-    private Transform nextCheckpoint;
+    public Transform nextCheckpoint;
     private LevelManager levelManager;
     private GameManager gameManager;
+    private EnemyManager enemy;
 
     void Start()
     {
@@ -20,8 +21,9 @@ public class PlayerManager : MonoBehaviour
     void Update()
     {
         position = 1;
-        foreach (EnemyManager enemy in levelManager.enemies)
+        for (int i = 0; i < levelManager.maxEnemies; ++i)
         {
+            enemy = levelManager.enemies[i];
             if (enemy.lap == lap)
             {
                 if (enemy.checkpoint == checkpoint)
@@ -60,6 +62,7 @@ public class PlayerManager : MonoBehaviour
             positionNumber.color = new Color32(0, 133, 255, 255);
             positionText.color = new Color32(0, 133, 255, 255);
         }
+        lapText.text = "Lap:\n" + lap.ToString() + "/" + levelManager.maxLaps.ToString();
     }
 
     public void CheckpointPass(int number, Transform next)
