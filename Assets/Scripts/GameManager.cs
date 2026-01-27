@@ -1,10 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
+    public int maxLaps, maxEnemies;
+
     private void Awake()
     {
         DontDestroyOnLoad(gameObject);
@@ -20,6 +23,11 @@ public class GameManager : MonoBehaviour
             PlayerPrefs.SetInt("TurnRight", (int)KeyCode.RightArrow);
             PlayerPrefs.SetInt("UsePowerup", (int)KeyCode.Space);
         }
+        if (!PlayerPrefs.HasKey("SoundVolume"))
+        {
+            PlayerPrefs.SetFloat("SoundVolume", 0.9f);
+            PlayerPrefs.SetFloat("MusicVolume", 0.9f);
+        }
     }
 
     
@@ -30,11 +38,21 @@ public class GameManager : MonoBehaviour
 
     public void LoadLevel(int lvl)
     {
-        SceneManager.LoadScene(lvl);
+        StartCoroutine(LoadLevelDelay(lvl));
     }
 
     public void ExitGame()
     {
         Application.Quit();
+    }
+
+    IEnumerator LoadLevelDelay(int lvl)
+    {
+        Fade fade = FindObjectOfType<Fade>(includeInactive: true);
+        fade.gameObject.SetActive(true);
+        if (lvl == 0) UnityEngine.Cursor.visible = true;
+        else UnityEngine.Cursor.visible = false;
+        yield return new WaitForSeconds(fade.duration);
+        SceneManager.LoadScene(lvl);
     }
 }

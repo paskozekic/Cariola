@@ -2,10 +2,12 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Settings : MonoBehaviour
 {
     public TMP_Dropdown resolutionButton;
+    public Slider soundSlider, musicSlider;
     private Resolution[] allResolutions;
     private List<Resolution> resolutions = new List<Resolution>();
 
@@ -33,11 +35,24 @@ public class Settings : MonoBehaviour
                 resolutionButton.RefreshShownValue();
             }
         }
+
+        soundSlider.value = PlayerPrefs.GetFloat("SoundVolume");
+        musicSlider.value = PlayerPrefs.GetFloat("MusicVolume");
     }
 
     public void SetResolution()
     {
         Resolution res = resolutions[resolutionButton.value];
         Screen.SetResolution(res.width, res.height, true);
+    }
+
+    public void SetSoundVolume()
+    {
+        PlayerPrefs.SetFloat("SoundVolume", soundSlider.value);
+    }
+
+    public void SetMusicVolume()
+    {
+        PlayerPrefs.SetFloat("MusicVolume", musicSlider.value);
     }
 }
