@@ -16,10 +16,10 @@ public class Fade : MonoBehaviour
         if (state == 1)
         {
             image.color = new Color(0f, 0f, 0f, 1f);
-            image.CrossFadeAlpha(0f, duration, false);
+            image.CrossFadeAlpha(0f, duration, true);
             StartCoroutine(Delay());
         }
-        else if (state == 2) image.CrossFadeAlpha(1f, duration, false);
+        else if (state == 2) image.CrossFadeAlpha(1f, duration, true);
     }
 
     IEnumerator Delay()

@@ -70,7 +70,7 @@ public class PlayerManager : MonoBehaviour
         }
         lapText.text = "Lap:\n" + lap.ToString() + "/" + levelManager.maxLaps.ToString();
 
-        if (Input.GetKeyDown(use) && powerup != 0)
+        if (Input.GetKeyDown(use) && powerup != 0 && levelManager.gameActive)
         {
             int p = powerup;
             powerup = 0;
@@ -86,9 +86,10 @@ public class PlayerManager : MonoBehaviour
             ++lap;
             checkpoint = 0;
             nextCheckpoint = next;
-            if (lap == levelManager.maxLaps)
+            if (lap > levelManager.maxLaps)
             {
-                //WIN
+                GetComponent<car>().canMove = false;
+                levelManager.EndGame(position);
             }
         }
         else if (number == checkpoint + 1)

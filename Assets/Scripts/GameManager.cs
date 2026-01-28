@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
-    public int maxLaps, maxEnemies, level = 1;
+    public int maxLaps, maxEnemies, level = 1, vehicle = 0;
 
     private void Awake()
     {

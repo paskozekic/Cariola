@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-public class Movement : MonoBehaviour
+public class AIController : MonoBehaviour
 {
     [SerializeField] private NavMeshAgent agent;
     [SerializeField] private GameObject[] waypoints;
