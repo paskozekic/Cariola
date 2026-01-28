@@ -52,6 +52,10 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 95398a22c9c40044782815aadd1cb664, type: 2}
+    - target: {fileID: -5754084199372789682, guid: 0edab28485a3584439c61a2e8fc56fb5, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 5461320835613783329, guid: 7a1d30c1fb863da49aca13fa336da3c8, type: 3}
     - target: {fileID: 919132149155446097, guid: 0edab28485a3584439c61a2e8fc56fb5, type: 3}
       propertyPath: m_Name
       value: polje_kukuruza_1213164150_texture

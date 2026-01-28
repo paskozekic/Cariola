@@ -54,7 +54,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: eab5da17888995147a0ca399142163dd, type: 2}
     - target: {fileID: 919132149155446097, guid: d7337321791696846a4ba7ea5f16476d, type: 3}
       propertyPath: m_Name
-      value: barn_1212202846_texture
+      value: STAJA
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
