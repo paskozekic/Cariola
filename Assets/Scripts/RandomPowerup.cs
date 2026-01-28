@@ -26,7 +26,7 @@ public class RandomPowerup : MonoBehaviour
         if (player != null)
         {
             canPickup = false;
-            int r = UnityEngine.Random.Range(0, 4);
+            int r = UnityEngine.Random.Range(1, 5);
             player.PickupPowerup(r);
             StartCoroutine(Respawn());
         }
@@ -34,7 +34,7 @@ public class RandomPowerup : MonoBehaviour
         if (enemy != null)
         {
             canPickup = false;
-            int r = UnityEngine.Random.Range(0, 4);
+            int r = UnityEngine.Random.Range(1, 5);
             enemy.PickupPowerup(r);
             StartCoroutine(Respawn());
         }

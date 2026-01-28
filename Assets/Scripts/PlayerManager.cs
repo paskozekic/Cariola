@@ -100,7 +100,14 @@ public class PlayerManager : MonoBehaviour
 
     public void Stun()
     {
-
+        if (trashLid.activeSelf)
+        {
+            trashLid.SetActive(false);
+        }
+        else
+        {
+            //STUN
+        }
     }
 
     public void PickupPowerup(int p)
@@ -117,13 +124,13 @@ public class PlayerManager : MonoBehaviour
         }
         else if (p == 2)
         {
-            Instantiate(hayBale, firePointFront);
+            Instantiate(hayBale, firePointFront.position, firePointFront.rotation);
         }
         else if (p == 3)
         {
-            Instantiate(hayBale, firePointBack);
+            Instantiate(hayBale, firePointBack.position, firePointBack.rotation);
         }
-        else
+        else if (p == 4)
         {
             trashLid.SetActive(true);
         }

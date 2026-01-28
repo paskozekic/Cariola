@@ -57,9 +57,10 @@ public class MenuCam : MonoBehaviour
         transform.position = pivot + new Vector3(-1 * Mathf.Sin(transform.rotation.eulerAngles.y * Mathf.Deg2Rad) * radius, 0f, -1 * Mathf.Cos(transform.rotation.eulerAngles.y * Mathf.Deg2Rad) * radius);
     }
 
-    public void MoveToBarn()
+    public void MoveToBarn(int level)
     {
         move = 1;
+        FindObjectOfType<GameManager>().level = level;
         StartCoroutine(Move1());
     }
 

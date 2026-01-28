@@ -5,6 +5,8 @@ using UnityEngine;
 public class EnemyManager : MonoBehaviour
 {
     public int lap = 1, checkpoint = 0, powerup = 0;
+    public GameObject hayBale, trashLid;
+    public Transform firePointFront, firePointBack;
     private LevelManager levelManager;
 
     void Start()
@@ -27,11 +29,41 @@ public class EnemyManager : MonoBehaviour
 
     public void Stun()
     {
-
+        if (trashLid.activeSelf)
+        {
+            trashLid.SetActive(false);
+        }
+        else
+        {
+            //STUN
+        }
     }
 
     public void PickupPowerup(int p)
     {
         powerup = p;
+        StartCoroutine(UsePowerup());
+    }
+
+    IEnumerator UsePowerup()
+    {
+        yield return new WaitForSeconds(Random.Range(0f, 10f));
+        if (powerup == 1)
+        {
+            //TURBO MLIJEKO
+        }
+        else if (powerup == 2)
+        {
+            Instantiate(hayBale, firePointFront.position, firePointFront.rotation);
+        }
+        else if (powerup == 3)
+        {
+            Instantiate(hayBale, firePointBack.position, firePointBack.rotation);
+        }
+        else
+        {
+            trashLid.SetActive(true);
+        }
+        powerup = 0;
     }
 }

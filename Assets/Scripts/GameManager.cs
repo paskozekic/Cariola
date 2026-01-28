@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
-    public int maxLaps, maxEnemies;
+    public int maxLaps, maxEnemies, level = 1;
 
     private void Awake()
     {
@@ -44,6 +44,11 @@ public class GameManager : MonoBehaviour
     public void ExitGame()
     {
         Application.Quit();
+    }
+
+    public void StartLevel()
+    {
+        StartCoroutine(LoadLevelDelay(level));
     }
 
     IEnumerator LoadLevelDelay(int lvl)
