@@ -23,6 +23,8 @@ public class PlayerManager : MonoBehaviour
         enemyCountText.text = (gameManager.maxEnemies + 1).ToString();
         use = (KeyCode)PlayerPrefs.GetInt("UsePowerup");
         powerupUI = FindObjectOfType<UIPowerup>();
+        FindObjectOfType<Minimap>().player = transform;
+        FindObjectOfType<Speedometer>().player = gameObject;
     }
 
     void Update()

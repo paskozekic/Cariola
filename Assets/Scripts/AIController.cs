@@ -30,6 +30,7 @@ public class AIController : MonoBehaviour
     private Vector3 lastPosition;
 
     private bool stunned = false;
+    public float maxSpeed = 5f;
 
     void Start()
     {
@@ -114,6 +115,12 @@ public class AIController : MonoBehaviour
         }
 
         lastPosition = transform.position;
+
+        if (vehicleRigidbody.velocity.magnitude > maxSpeed)
+        {
+            vehicleRigidbody.velocity = vehicleRigidbody.velocity.normalized * maxSpeed;
+        }
+        //Debug.Log(vehicleRigidbody.velocity.magnitude);
     }
 
     void CheckIfStuck()
@@ -206,9 +213,9 @@ public class AIController : MonoBehaviour
 
         float magnitude = Vector3.Magnitude(vehicleRigidbody.velocity);
         if (magnitude < 2f) throttleInput = 1f;
-        else throttleInput = 1f - Mathf.Abs(steeringInput - targetSteeringInput) * Mathf.Pow(2f, Vector3.Magnitude(vehicleRigidbody.velocity) - 2f);
+        else throttleInput = 1f - Mathf.Abs(steeringInput - targetSteeringInput) * Mathf.Pow(2f, magnitude - 2f);
         //Debug.Log("Steer: " + steeringInput + ", break: " + targetSteeringInput);
-        //Debug.Log(Vector3.Magnitude(vehicleRigidbody.velocity));
+        //Debug.Log(magnitude);
     }
 
     Vector3 GetLookAheadPoint(float lookAheadDist)

@@ -7,7 +7,7 @@ public class car : MonoBehaviour
 {
     public Rigidbody rigid;
     public WheelCollider wheel1, wheel2, wheel3, wheel4;
-    public float drivespeed, steerspeed;
+    public float drivespeed, steerspeed, maxSpeed = 5f;
     private KeyCode accelerate, brake, turnLeft, turnRight;
     private float motor, steer;
     public bool canMove = true, stunned = false;
@@ -52,6 +52,11 @@ public class car : MonoBehaviour
             wheel2.brakeTorque = 0f;
             wheel3.brakeTorque = 0f;
             wheel4.brakeTorque = 0f;
+        }
+
+        if (rigid.velocity.magnitude > maxSpeed)
+        {
+            rigid.velocity = rigid.velocity.normalized * maxSpeed;
         }
     }
 }
