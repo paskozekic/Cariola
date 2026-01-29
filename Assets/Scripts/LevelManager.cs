@@ -13,11 +13,13 @@ public class LevelManager : MonoBehaviour
     public EnemyManager[] enemies;
     public bool gameActive = false;
     public int finalPlace = 1;
+    private AudioManager audioManager;
 
     void Start()
     {
         Time.timeScale = 0f;
         GameManager gameManager = FindObjectOfType<GameManager>();
+        audioManager = FindObjectOfType<AudioManager>();
         maxLaps = gameManager.maxLaps;
         maxEnemies = gameManager.maxEnemies;
         vehicle = gameManager.vehicle;
@@ -26,6 +28,8 @@ public class LevelManager : MonoBehaviour
         {
             enemies[i].gameObject.SetActive(true);
         }
+        audioManager.Play("Background");
+        audioManager.Play("FarmSounds");
         StartCoroutine(StartGame());
     }
 
@@ -49,6 +53,7 @@ public class LevelManager : MonoBehaviour
     IEnumerator StartGame()
     {
         yield return new WaitForSecondsRealtime(1f);
+        audioManager.Play("RaceStart");
         countdown.text = "3";
         countdown.color = Color.red;
         countdown.gameObject.SetActive(true);

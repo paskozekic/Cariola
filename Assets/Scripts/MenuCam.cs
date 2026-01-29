@@ -70,6 +70,11 @@ public class MenuCam : MonoBehaviour
         StartCoroutine(Move2());
     }
 
+    public void ExitGame()
+    {
+        Application.Quit();
+    }
+
     IEnumerator Move1()
     {
         yield return new WaitForSeconds(1f);

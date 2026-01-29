@@ -31,6 +31,7 @@ public class AIController : MonoBehaviour
 
     private bool stunned = false;
     public float maxSpeed = 5f;
+    private AudioSource engineSound;
 
     void Start()
     {
@@ -65,6 +66,8 @@ public class AIController : MonoBehaviour
         {
             agent.SetDestination(waypoints[0].transform.position);
         }
+
+        engineSound = GetComponent<AudioSource>();
     }
 
     void Update()
@@ -216,6 +219,7 @@ public class AIController : MonoBehaviour
         else throttleInput = 1f - Mathf.Abs(steeringInput - targetSteeringInput) * Mathf.Pow(2f, magnitude - 2f);
         //Debug.Log("Steer: " + steeringInput + ", break: " + targetSteeringInput);
         //Debug.Log(magnitude);
+        engineSound.pitch = magnitude / 2f;
     }
 
     Vector3 GetLookAheadPoint(float lookAheadDist)
@@ -318,6 +322,7 @@ public class AIController : MonoBehaviour
     public void Turbo()
     {
         baseDriveSpeed *= 2;
+        maxSpeed *= 2;
         StartCoroutine(TurboEnd());
     }
 
@@ -331,5 +336,6 @@ public class AIController : MonoBehaviour
     {
         yield return new WaitForSeconds(5f);
         baseDriveSpeed /= 2f;
+        maxSpeed /= 2;
     }
 }

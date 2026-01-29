@@ -20,7 +20,7 @@ public class Timer : MonoBehaviour
         if (levelManager.gameActive)
         {
             time += Time.deltaTime;
-            text.text = (Mathf.Round(time / 60)).ToString() + ":" + (time % 60).ToString("00.00");
+            text.text = ((int)(time / 60)).ToString() + ":" + (time % 60).ToString("00.00");
         }
     }
 }

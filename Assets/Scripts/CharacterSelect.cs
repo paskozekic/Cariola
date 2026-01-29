@@ -49,4 +49,9 @@ public class CharacterSelect : MonoBehaviour
         gameManager.vehicle = vehicle;
         vehicleModels[vehicle].SetActive(true);
     }
+
+    public void StartLevel()
+    {
+        gameManager.StartLevel();
+    }
 }

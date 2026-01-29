@@ -15,6 +15,7 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+        SceneManager.LoadScene(1);
         if (!PlayerPrefs.HasKey("Accelerate"))
         {
             PlayerPrefs.SetInt("Accelerate", (int)KeyCode.UpArrow);
@@ -25,8 +26,8 @@ public class GameManager : MonoBehaviour
         }
         if (!PlayerPrefs.HasKey("SoundVolume"))
         {
-            PlayerPrefs.SetFloat("SoundVolume", 0.9f);
-            PlayerPrefs.SetFloat("MusicVolume", 0.9f);
+            PlayerPrefs.SetFloat("SoundVolume", 0.75f);
+            PlayerPrefs.SetFloat("MusicVolume", 0.75f);
         }
     }
 
@@ -48,6 +49,7 @@ public class GameManager : MonoBehaviour
 
     public void StartLevel()
     {
+        FindObjectOfType<AudioManager>().Play("Start");
         StartCoroutine(LoadLevelDelay(level));
     }
 
@@ -58,6 +60,7 @@ public class GameManager : MonoBehaviour
         if (lvl == 0) UnityEngine.Cursor.visible = true;
         else UnityEngine.Cursor.visible = false;
         yield return new WaitForSeconds(fade.duration);
-        SceneManager.LoadScene(lvl);
+        FindObjectOfType<AudioManager>().StopAll();
+        SceneManager.LoadScene(lvl + 1);
     }
 }

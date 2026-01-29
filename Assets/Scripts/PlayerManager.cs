@@ -15,11 +15,13 @@ public class PlayerManager : MonoBehaviour
     private EnemyManager enemy;
     private UIPowerup powerupUI;
     private KeyCode use;
+    private AudioManager audioManager;
 
     void Start()
     {
         levelManager = FindObjectOfType<LevelManager>();
         gameManager = FindObjectOfType<GameManager>();
+        audioManager = FindObjectOfType<AudioManager>();
         enemyCountText.text = (gameManager.maxEnemies + 1).ToString();
         use = (KeyCode)PlayerPrefs.GetInt("UsePowerup");
         powerupUI = FindObjectOfType<UIPowerup>();
@@ -92,6 +94,8 @@ public class PlayerManager : MonoBehaviour
             if (lap > levelManager.maxLaps)
             {
                 GetComponent<car>().canMove = false;
+                if (position == 1) audioManager.Play("Win");
+                else audioManager.Play("Lose");
                 levelManager.EndGame(position);
             }
         }
@@ -111,6 +115,7 @@ public class PlayerManager : MonoBehaviour
         else
         {
             GetComponent<car>().stunned = true;
+            audioManager.Play("Stun");
             StartCoroutine(StunEnd());
         }
     }
@@ -126,20 +131,26 @@ public class PlayerManager : MonoBehaviour
         if (p == 1)
         {
             GetComponent<car>().drivespeed *= 2f;
+            GetComponent<car>().maxSpeed *= 2f;
+            audioManager.Play("Powerup");
             StartCoroutine(Turbo());
         }
         else if (p == 2)
         {
             Instantiate(hayBale, firePointFront.position, firePointFront.rotation);
+            audioManager.Play("Powerup");
         }
         else if (p == 3)
         {
             Instantiate(hayBale, firePointBack.position, firePointBack.rotation);
+            audioManager.Play("Powerup");
         }
         else if (p == 4)
         {
             trashLid.SetActive(true);
+            audioManager.Play("Shield");
         }
+        
     }
 
     IEnumerator StunEnd()
@@ -152,5 +163,6 @@ public class PlayerManager : MonoBehaviour
     {
         yield return new WaitForSeconds(5f);
         GetComponent<car>().drivespeed /= 2f;
+        GetComponent<car>().maxSpeed /= 2f;
     }
 }

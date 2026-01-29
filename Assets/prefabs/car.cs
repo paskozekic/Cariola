@@ -11,6 +11,7 @@ public class car : MonoBehaviour
     private KeyCode accelerate, brake, turnLeft, turnRight;
     private float motor, steer;
     public bool canMove = true, stunned = false;
+    private AudioSource engineSound;
 
     void Start()
     {
@@ -18,6 +19,7 @@ public class car : MonoBehaviour
         brake = (KeyCode)PlayerPrefs.GetInt("Brake");
         turnLeft = (KeyCode)PlayerPrefs.GetInt("TurnLeft");
         turnRight = (KeyCode)PlayerPrefs.GetInt("TurnRight");
+        engineSound = GetComponent<AudioSource>();
     }
 
     void Update()
@@ -28,6 +30,7 @@ public class car : MonoBehaviour
         if (Input.GetKey(turnLeft) && canMove) steer = -1f;
         else if (Input.GetKey(turnRight) && canMove) steer = 1f;
         else steer = 0f;
+        engineSound.pitch = rigid.velocity.magnitude / 2f;
     }
 
     void FixedUpdate()

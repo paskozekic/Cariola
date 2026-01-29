@@ -6,7 +6,7 @@ public class TrashCanShield : MonoBehaviour
 {
     public float rotateSpeed = 180f, disableTime = 10f;
 
-    void Start()
+    void OnEnable()
     {
         StartCoroutine(DisableAfterTime());
     }

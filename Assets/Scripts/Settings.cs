@@ -10,6 +10,7 @@ public class Settings : MonoBehaviour
     public Slider soundSlider, musicSlider;
     private Resolution[] allResolutions;
     private List<Resolution> resolutions = new List<Resolution>();
+    private AudioManager audioManager;
 
     void Start()
     {
@@ -36,6 +37,7 @@ public class Settings : MonoBehaviour
             }
         }
 
+        audioManager = FindObjectOfType<AudioManager>();
         soundSlider.value = PlayerPrefs.GetFloat("SoundVolume");
         musicSlider.value = PlayerPrefs.GetFloat("MusicVolume");
     }
@@ -49,10 +51,12 @@ public class Settings : MonoBehaviour
     public void SetSoundVolume()
     {
         PlayerPrefs.SetFloat("SoundVolume", soundSlider.value);
+        audioManager.ChangeVolumeSound(soundSlider.value);
     }
 
     public void SetMusicVolume()
     {
         PlayerPrefs.SetFloat("MusicVolume", musicSlider.value);
+        audioManager.ChangeVolumeMusic(musicSlider.value);
     }
 }

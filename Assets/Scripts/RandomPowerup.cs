@@ -42,6 +42,7 @@ public class RandomPowerup : MonoBehaviour
 
     IEnumerator Respawn()
     {
+        GetComponent<AudioSource>().Play();
         mr.enabled = false;
         yield return new WaitForSeconds(respawnTime);
         mr.enabled = true;

@@ -51,12 +51,15 @@ public class PauseMenu : MonoBehaviour
         pauseMenuUI.SetActive(false);
         Time.timeScale = 1f;
         gamePaused = false;
+        FindObjectOfType<AudioManager>().StopAll();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     public void Exit()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene(0);
+        FindObjectOfType<AudioManager>().StopAll();
+        FindObjectOfType<AudioManager>().Play("MainMenu");
+        SceneManager.LoadScene(1);
     }
 }
