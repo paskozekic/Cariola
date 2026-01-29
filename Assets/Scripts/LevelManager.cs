@@ -22,6 +22,10 @@ public class LevelManager : MonoBehaviour
         maxEnemies = gameManager.maxEnemies;
         vehicle = gameManager.vehicle;
         playerVehicles[vehicle].SetActive(true);
+        for (int i = 0; i < maxEnemies; ++i)
+        {
+            enemies[i].gameObject.SetActive(true);
+        }
         StartCoroutine(StartGame());
     }
 

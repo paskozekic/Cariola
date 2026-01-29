@@ -21,6 +21,7 @@ public class HayBale : MonoBehaviour
 
     void OnTriggerEnter(Collider obj)
     {
+        if (obj.tag == "fence") Destroy(gameObject);
         PlayerManager player = obj.gameObject.GetComponent<PlayerManager>();
         if (player != null)
         {

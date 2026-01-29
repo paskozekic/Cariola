@@ -19,7 +19,8 @@ public class PlayerManager : MonoBehaviour
     void Start()
     {
         levelManager = FindObjectOfType<LevelManager>();
-        enemyCountText.text = (levelManager.maxEnemies + 1).ToString();
+        gameManager = FindObjectOfType<GameManager>();
+        enemyCountText.text = (gameManager.maxEnemies + 1).ToString();
         use = (KeyCode)PlayerPrefs.GetInt("UsePowerup");
         powerupUI = FindObjectOfType<UIPowerup>();
     }
@@ -107,7 +108,8 @@ public class PlayerManager : MonoBehaviour
         }
         else
         {
-            //STUN
+            GetComponent<car>().stunned = true;
+            StartCoroutine(StunEnd());
         }
     }
 
@@ -121,7 +123,8 @@ public class PlayerManager : MonoBehaviour
     {
         if (p == 1)
         {
-            //TURBO MLIJEKO
+            GetComponent<car>().drivespeed *= 2f;
+            StartCoroutine(Turbo());
         }
         else if (p == 2)
         {
@@ -135,5 +138,17 @@ public class PlayerManager : MonoBehaviour
         {
             trashLid.SetActive(true);
         }
+    }
+
+    IEnumerator StunEnd()
+    {
+        yield return new WaitForSeconds(2f);
+        GetComponent<car>().stunned = false;
+    }
+
+    IEnumerator Turbo()
+    {
+        yield return new WaitForSeconds(5f);
+        GetComponent<car>().drivespeed /= 2f;
     }
 }

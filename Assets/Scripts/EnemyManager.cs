@@ -35,7 +35,7 @@ public class EnemyManager : MonoBehaviour
         }
         else
         {
-            //STUN
+            GetComponent<AIController>().Stun();
         }
     }
 
@@ -50,7 +50,7 @@ public class EnemyManager : MonoBehaviour
         yield return new WaitForSeconds(Random.Range(0f, 10f));
         if (powerup == 1)
         {
-            //TURBO MLIJEKO
+            GetComponent<AIController>().Turbo();
         }
         else if (powerup == 2)
         {

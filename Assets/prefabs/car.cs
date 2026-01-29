@@ -10,7 +10,7 @@ public class car : MonoBehaviour
     public float drivespeed, steerspeed;
     private KeyCode accelerate, brake, turnLeft, turnRight;
     private float motor, steer;
-    public bool canMove = true;
+    public bool canMove = true, stunned = false;
 
     void Start()
     {
@@ -39,9 +39,19 @@ public class car : MonoBehaviour
         wheel1.steerAngle = steerspeed * steer;
         wheel2.steerAngle = steerspeed * steer;
 
-        /*wheel1.brakeTorque = brakeMotor;
-        wheel2.brakeTorque = brakeMotor;
-        wheel3.brakeTorque = brakeMotor;
-        wheel4.brakeTorque = brakeMotor;*/
+        if (stunned)
+        {
+            wheel1.brakeTorque = 5000f;
+            wheel2.brakeTorque = 5000f;
+            wheel3.brakeTorque = 5000f;
+            wheel4.brakeTorque = 5000f;
+        }
+        else
+        {
+            wheel1.brakeTorque = 0f;
+            wheel2.brakeTorque = 0f;
+            wheel3.brakeTorque = 0f;
+            wheel4.brakeTorque = 0f;
+        }
     }
 }
